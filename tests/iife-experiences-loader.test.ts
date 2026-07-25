@@ -32,7 +32,7 @@ describe("IIFE Experiences loader", () => {
 
   it("does not trust a pre-existing unverified companion factory", async () => {
     const host = window as ExperienceWindow;
-    host.__wtsWebAssetBaseUrl = "https://cdn.example.test/releases/0.5.0-alpha.1/";
+    host.__wtsWebAssetBaseUrl = "https://cdn.example.test/releases/0.5.0-alpha.2/";
     const unverifiedCreate = vi.fn();
     host.__wtsWebExperiencesFactory = { create: unverifiedCreate };
     const append = vi.spyOn(document.head, "append").mockImplementation((...nodes) => {
@@ -51,7 +51,7 @@ describe("IIFE Experiences loader", () => {
 
   it("injects the matching companion with its exact SHA-384 SRI pin", async () => {
     const host = window as ExperienceWindow;
-    host.__wtsWebAssetBaseUrl = "https://cdn.example.test/releases/0.5.0-alpha.1/";
+    host.__wtsWebAssetBaseUrl = "https://cdn.example.test/releases/0.5.0-alpha.2/";
     const runtime = { marker: "experience-runtime" };
     const create = vi.fn(() => runtime);
     const unverifiedCreate = vi.fn();
@@ -71,7 +71,7 @@ describe("IIFE Experiences loader", () => {
 
     const script = append.mock.calls[0]?.[0] as HTMLScriptElement;
     expect(script.src).toBe(
-      "https://cdn.example.test/releases/0.5.0-alpha.1/wts-web-experiences.iife.min.js",
+      "https://cdn.example.test/releases/0.5.0-alpha.2/wts-web-experiences.iife.min.js",
     );
     expect(script.integrity).toBe(embeddedExperienceSri);
     expect(script.crossOrigin).toBe("anonymous");

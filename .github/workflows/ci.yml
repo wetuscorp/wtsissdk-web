@@ -18,6 +18,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node scripts/verify-release-root.mjs
       - run: npm run verify
       - run: node scripts/publish-release.test.mjs
       - run: npm pack --dry-run
