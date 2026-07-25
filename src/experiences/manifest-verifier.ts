@@ -1,6 +1,5 @@
 import type { ExperienceManifest, OnlineKeyset } from "./types";
-
-declare const __WTS_EXPERIENCE_ROOT_PUBLIC_KEY__: string;
+import { EXPERIENCE_ROOT_PUBLIC_KEY } from "./experience-trust";
 
 /**
  * Trust chain: embedded wts.is root -> online keyset -> source-bound manifest.
@@ -64,9 +63,7 @@ export async function verifyExperienceManifestPayload(input: {
 }
 
 function embeddedRootPublicKey(): string {
-  return typeof __WTS_EXPERIENCE_ROOT_PUBLIC_KEY__ === "string"
-    ? __WTS_EXPERIENCE_ROOT_PUBLIC_KEY__
-    : "";
+  return EXPERIENCE_ROOT_PUBLIC_KEY;
 }
 
 async function verifyEd25519(

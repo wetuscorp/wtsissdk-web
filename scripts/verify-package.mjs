@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, readdir, writeFile } from "node:fs/promises";
 import vm from "node:vm";
 import { gzipSync } from "node:zlib";
 import { createRequire } from "node:module";
@@ -19,6 +19,29 @@ const testSessionIife = await readFile(
 const experiencesIife = await readFile(
   new URL("../dist/wts-web-experiences.iife.min.js", import.meta.url),
 );
+const productionRoot = "MCowBQYDK2VwAyEAIohLiu8A9lRHsKxWoDnPemlwc+O5lFMxnZNx5oPNuOY=";
+const distributionSources = await Promise.all([
+  readFile(new URL("../dist/index.js", import.meta.url)),
+  readFile(new URL("../dist/index.cjs", import.meta.url)),
+]);
+const esmEntries = await readdir(new URL("../dist/", import.meta.url));
+const esmChunks = await Promise.all(
+  esmEntries
+    .filter((entry) => entry.endsWith(".js") && !entry.startsWith("wts-web"))
+    .map((entry) => readFile(new URL(`../dist/${entry}`, import.meta.url))),
+);
+if (
+  !distributionSources[0].includes(productionRoot) &&
+  !esmChunks.some((source) => source.includes(productionRoot))
+) {
+  throw new Error("The ESM distribution is missing the production Experiences root.");
+}
+if (!distributionSources[1].includes(productionRoot)) {
+  throw new Error("The CJS distribution is missing the production Experiences root.");
+}
+if (!experiencesIife.includes(productionRoot)) {
+  throw new Error("The Experiences IIFE is missing the production Experiences root.");
+}
 if (!iife.includes("wts-web-test-session.iife.min.js")) {
   throw new Error("The primary IIFE must retain the lazy SDK Test & Validate loader.");
 }
@@ -114,7 +137,7 @@ async function verifyIifeTestSessionFacade(iifeSource, testSessionSource, experi
         },
         sessionToken: "t".repeat(32),
         testProfile: { externalUserId: "test_profile_package" },
-        requiredSdkVersion: "0.5.0-alpha.1",
+        requiredSdkVersion: "0.5.0-alpha.2",
         testPlan: emptyTestPlan(),
       });
     }
@@ -122,7 +145,7 @@ async function verifyIifeTestSessionFacade(iifeSource, testSessionSource, experi
       return jsonResponse({
         accepted: true,
         compatible: true,
-        requiredSdkVersion: "0.5.0-alpha.1",
+        requiredSdkVersion: "0.5.0-alpha.2",
         checks: [],
         testPlan: emptyTestPlan(),
       });

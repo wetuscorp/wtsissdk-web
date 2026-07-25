@@ -2,12 +2,13 @@
 
 Consent-first browser measurement and deterministic wts.is link attribution. The SDK is dependency-free, safe to import during server rendering, and never collects DOM content, form values, URL queries, fragments, advertising identifiers, or fingerprints.
 
-> `0.5.0-alpha.1` adds unified persisted consent, Experiences Protocol V2,
+> `0.5.0-alpha.2` adds reproducible production trust packaging to unified
+> persisted consent, Experiences Protocol V2,
 > automatic deployless campaign delivery, root-signed online key rotation, and
 > SDK Test Session V2 while retaining Web Protocol V3 analytics and identity.
 
 > **Version discipline:** Keep the npm package, versioned IIFE and its two
-> companion artifacts on the same `0.5.0-alpha.1` release. SDK Test & Validate
+> companion artifacts on the same `0.5.0-alpha.2` release. SDK Test & Validate
 > and Experiences deliberately fail closed when their matching companion is
 > unavailable or cannot be verified.
 
@@ -26,7 +27,7 @@ analytics continues to work normally.
 ## npm installation
 
 ```bash
-npm install @wetusco/wts-web-sdk@0.5.0-alpha.1
+npm install @wetusco/wts-web-sdk@0.5.0-alpha.2
 ```
 
 ```ts
@@ -56,7 +57,7 @@ Use a versioned artifact and the SRI value shipped next to it. Do not use an unv
 
 ```html
 <script
-  src="https://cdn.jsdelivr.net/npm/@wetusco/wts-web-sdk@0.5.0-alpha.1/dist/wts-web.iife.min.js"
+  src="https://cdn.jsdelivr.net/npm/@wetusco/wts-web-sdk@0.5.0-alpha.2/dist/wts-web.iife.min.js"
   integrity="<sha384-from-wts-web.iife.min.js.sri>"
   crossorigin="anonymous"
 ></script>

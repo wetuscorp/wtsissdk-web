@@ -2,6 +2,15 @@
 
 All notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## 0.5.0-alpha.2
+
+- Versioned the canonical production Experiences root public key directly in
+  source so ESM, CJS and IIFE builds are reproducible without environment
+  injection.
+- Added release and package checks for canonical Ed25519 SPKI encoding and the
+  production root fingerprint.
+- Public APIs, IIFE companion SRI behavior and Protocol V2 fixtures are unchanged.
+
 ## 0.5.0-alpha.1
 
 - Replaced separate analytics/profile/Experience decisions with persisted
